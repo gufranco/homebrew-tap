@@ -3,9 +3,9 @@
 cask "vita3k" do
   arch arm: "arm64", intel: "intel"
 
-  version "4478,2af1a809"
-  sha256 arm:   "47ec801a43a160f69cdf819b016b76420324491b97f09713e146d441724e46a3",
-         intel: "9b9ebdb146a90d226dc70e9a9ffab8bb3115f2d7df1644f98487f06345f2c544"
+  version "4483,cf6c0311"
+  sha256 arm:   "781b273cfbecb45c3c2a41e481958950f5c668e958a5683ce367633af839a14c",
+         intel: "29621f9a54a76dabe8be2352e377544f1c89ea72ed7b04c9325e3934f1854932"
 
   url "https://github.com/Vita3K/Vita3K-builds/releases/download/#{version.csv.first}/vita3k-#{version.csv.first}-#{version.csv.second}-macos-#{arch}.dmg"
   name "Vita3K"
