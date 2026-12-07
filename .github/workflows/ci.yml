@@ -21,13 +21,13 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4  # v1.346.0
+      - uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38  # v1.347.0
         with:
           bundler-cache: true
       - uses: actions/setup-go@v7.1.0
@@ -50,13 +50,13 @@ jobs:
       matrix:
         runner: [ubuntu-26.04, macos-26]
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4  # v1.346.0
+      - uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38  # v1.347.0
         with:
           bundler-cache: true
       - name: Minitest with a 100% line and branch coverage gate
@@ -67,7 +67,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 30
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
       - name: Remove the runner's azure-cli formula before it moves to a cask
@@ -78,7 +78,7 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
       - name: Homebrew's own tap checks
         run: brew test-bot --only-tap-syntax --tap=gufranco/tap
-      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4  # v1.346.0
+      - uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38  # v1.347.0
         with:
           bundler-cache: true
       - name: Homebrew's tap style rules on every formula, cask and Ruby file
