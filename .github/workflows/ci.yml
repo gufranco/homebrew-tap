@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38  # v1.347.0
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7  # v1.348.0
         with:
           bundler-cache: true
       - uses: actions/setup-go@v7.1.0
@@ -56,7 +56,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38  # v1.347.0
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7  # v1.348.0
         with:
           bundler-cache: true
       - name: Minitest with a 100% line and branch coverage gate
@@ -75,10 +75,10 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: brew uninstall --formula --ignore-dependencies --force azure-cli
-      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
+      - uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660
       - name: Homebrew's own tap checks
         run: brew test-bot --only-tap-syntax --tap=gufranco/tap
-      - uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38  # v1.347.0
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7  # v1.348.0
         with:
           bundler-cache: true
       - name: Homebrew's tap style rules on every formula, cask and Ruby file

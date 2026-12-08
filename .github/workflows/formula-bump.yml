@@ -45,14 +45,14 @@ jobs:
         with:
           client-id: ${{ secrets.TAP_APP_ID }}
           private-key: ${{ secrets.TAP_APP_PRIVATE_KEY }}
-      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
+      - uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660
         with:
           token: ${{ steps.app-token.outputs.token }}
       - name: Unlink the runner's default openssl@3 so a dependency on openssl@4 links cleanly
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew unlink openssl@3
-      - uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38  # v1.347.0
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7  # v1.348.0
         with:
           bundler-cache: true
       - name: Point the formula at the new tag
