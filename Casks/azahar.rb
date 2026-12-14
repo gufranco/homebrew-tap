@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "azahar" do
-  version "2127.1"
-  sha256 "2064319165b4f7c04ab092ad7c149a590398f3b61a7fc3e2043c1aa0092c1bcb"
+  version "2127.1.1"
+  sha256 "a23434a62f920db9616c3b88c1ab61d00a1dfd12743491215fc2152b93310aa0"
 
   url "https://github.com/azahar-emu/azahar/releases/download/#{version}/azahar-macos-universal-#{version}.zip"
   name "Azahar"
