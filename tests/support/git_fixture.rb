@@ -41,6 +41,15 @@ class GitFixture
     git(dir, "commit", "--quiet", "--message", message)
   end
 
+  def remove_locally(dir, relative, message)
+    git(dir, "rm", "--quiet", "--", relative)
+    git(dir, "commit", "--quiet", "--message", message)
+  end
+
+  def head(dir)
+    git(dir, "rev-parse", "HEAD").strip
+  end
+
   def subjects
     git(root, "--git-dir", origin, "log", "--format=%s", "main").lines(chomp: true)
   end
