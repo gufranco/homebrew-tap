@@ -192,7 +192,7 @@ homebrew-cask has no cask for these apps, which set up and update M-VAVE instrum
 
 - **A release of one of my tools.** The tool's repository sends a `formula-bump` dispatch with the new tag. The tap downloads that tag's archive, or the source archive the release attaches when the dispatch names one, checks that the version inside matches the tag, rewrites the formula's `url` and `sha256`, builds the formula from source, runs its test block, and only then commits to `main`. A dispatch for a tag older than the formula's current one changes nothing.
 - **Third-party apps.** Three times a day, a job compares each cask, `aseprite`, `marsdev`, `maxcso`, `torrentzip` and `zsnes` with upstream and opens a pull request when a newer version is out. A pull request that changes a formula builds it from source and runs its test block. Once every check on the pull request passes, it merges itself. A check GitHub cancels, such as one no runner picked up, is rerun up to two more times, and a sweep three times a day merges any pull request left green.
-- **The tap itself.** CI runs on every push: the tests on Ubuntu and macOS, the workflow lint, and Homebrew's style rules. A separate upstream check runs Homebrew's strict online audit of every formula and cask three times a day and on every change to them, so a download that disappears or changes shows up within hours on its own badge, without turning the CI badge red. Dependabot checks the GitHub Actions and the gems every weekday, and its pull requests merge the same way. Renovate checks the runner images and the Ruby and Go versions three times a day; a person merges its pull requests.
+- **The tap itself.** CI runs on every push: the tests on Ubuntu and macOS, the workflow lint, and Homebrew's style rules. A separate upstream check runs Homebrew's strict online audit of every formula and cask three times a day and on every push that changes them, so a download that disappears or changes shows up within hours on its own badge, without turning the CI badge red. On a pull request it audits only the formulae and casks that pull request changes, so one broken download never holds up the other updates. Dependabot checks the GitHub Actions and the gems every weekday, and its pull requests merge the same way. Renovate checks the runner images and the Ruby and Go versions three times a day; a person merges its pull requests.
 
 <a id="development"></a>
 
@@ -208,7 +208,7 @@ bundle exec rake hooks
 | `bundle exec rake test` | The Minitest suite, with a 100% line and branch coverage gate on every file |
 | `bundle exec rake lint` | actionlint on the workflows and yamllint on every YAML file |
 | `bundle exec rake style` | Homebrew's tap style rules on every formula, cask and Ruby file |
-| `bundle exec rake audit` | Homebrew's strict online audit of every formula and cask |
+| `bundle exec rake audit` | Homebrew's strict online audit of every formula and cask, or with `AUDIT_BASE` set to a commit, of those changed since it |
 | `bundle exec rake check` | lint, test and style |
 | `bundle exec rake hooks` | A pre-commit hook that runs lint and test |
 | `bundle exec rake formula:bump NAME=x TAG=vX.Y.Z` | Points `Formula/x.rb` at a release, as the bump workflow does |

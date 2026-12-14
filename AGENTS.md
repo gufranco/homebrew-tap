@@ -23,7 +23,7 @@ The tap ships the kodougu tools but is not a member of that family: it also carr
 | `bundle exec rake test` | Minitest with SimpleCov, 100% line and branch coverage on every file of `lib/` |
 | `bundle exec rake lint` | actionlint and yamllint at zero findings |
 | `bundle exec rake style` | `brew style gufranco/tap`, after `tap:sync` |
-| `bundle exec rake audit` | `brew audit --strict --online --tap gufranco/tap`, skipping the two livecheck version audits, after `tap:sync` |
+| `bundle exec rake audit` | `brew audit --strict --online --tap gufranco/tap`, skipping the two livecheck version audits, after `tap:sync`; with `AUDIT_BASE` set to a commit, only the formulae and casks changed since it |
 | `bundle exec rake tap:sync` | Fast-forwards the brew tap clone to the `HEAD` of this checkout; refuses a checkout with uncommitted changes, which brew would never read, and a clone with local changes or commits of its own |
 | `bundle exec rake check` | lint, test and style |
 | `bundle exec rake hooks` | Installs a pre-commit hook running lint and test |
@@ -58,7 +58,7 @@ The tap ships the kodougu tools but is not a member of that family: it also carr
 - Every workflow that runs on `pull_request` is listed in the `workflow_run` trigger of `bot-merge.yml` *(tested)*, so the merge reruns when the last check finishes.
 - A pull request that changes a formula builds it from source and runs its test block in [`formula-build.yml`](.github/workflows/formula-build.yml) before it can merge.
 - The cask bump job makes a `--depth=1` clone of homebrew-core into the tap path before `brew bump --cask` *(tested)*. `brew bump` disables the Homebrew API for its whole run, so the cask audit it starts can load the `p7zip` formula, which unpacks a `.7z` download such as rpcs3's, only from a homebrew-core clone; the runner has none, and `brew bump` accepts no flag that skips that audit.
-- `ci.yml` checks only what a commit can break, so its badge reflects the code. The strict online audit, which fails when an upstream download or homepage changes, lives in `upstream.yml` with its own badge.
+- `ci.yml` checks only what a commit can break, so its badge reflects the code. The strict online audit, which fails when an upstream download or homepage changes, lives in `upstream.yml` with its own badge. On a pull request it audits only the formulae and casks the pull request changes *(tested)*, so one broken download, such as an M-VAVE file replaced without notice, never blocks the bumps of every other cask; the push to `main` and the schedule still audit the whole tap.
 - The audit skips `livecheck_version` and `livecheck_https_availability`, which also runs the version comparison, so a release upstream publishes before the bump pull request merges never turns `upstream` red; rpcs3 publishes daily. New versions belong to `update-casks.yml`. In exchange, every cask's livecheck reads an https URL or `:url` *(tested)*.
 
 ### Ruby and tooling
