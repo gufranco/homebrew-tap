@@ -16,7 +16,7 @@ cask "m-vave-midi-suite" do
     end
   end
 
-  depends_on :macos
+  depends_on macos: :monterey
 
   app "MidiSuite.app"
 
