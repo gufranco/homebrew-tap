@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "m-vave-midi-suite" do
-  version "2026.09.30.005134"
-  sha256 "355dfa6129c3162dbb5a02f431a1884a79bc0b374a61204462f96829dd5f1a25"
+  version "2026.12.11.072625"
+  sha256 "a2ed4aa91c7815f6f4a7e26b42a885bbf86d0c1e69d01459c567c76df6ceb536"
 
   url "https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/pc/MidiSuite_new.dmg?v=#{version}"
   name "Midi Suite"
@@ -18,7 +18,7 @@ cask "m-vave-midi-suite" do
 
   depends_on :macos
 
-  app "Midi Suite.app"
+  app "MidiSuite.app"
 
   zap trash: [
     "~/Library/Application Scripts/com.musicalinstruments.musicalInstruments",
