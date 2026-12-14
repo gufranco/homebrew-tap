@@ -137,6 +137,17 @@ class RepositoryTest < Minitest::Test
     assert_equal '["livecheck_version", "livecheck_https_availability"]', skipped
   end
 
+  def test_a_pull_request_audits_only_the_formulae_and_casks_it_changes
+    # Arrange
+    steps = workflow("upstream.yml")["jobs"].values.flat_map { |job| job["steps"] }
+
+    # Act
+    audits = steps.select { |step| step["run"] == "bundle exec rake audit" }
+
+    # Assert
+    assert_equal [{ "AUDIT_BASE" => "${{ github.event.pull_request.base.sha }}" }], audits.map { |step| step["env"] }
+  end
+
   def test_homebrew_core_is_cloned_shallow_before_the_cask_bump
     # Arrange
     commands = run_commands("update-casks.yml")
