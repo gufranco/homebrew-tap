@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "open3"
+require_relative "lib/homebrew_tap/changed_packages"
 require_relative "lib/homebrew_tap/formula_bump"
 require_relative "lib/homebrew_tap/formula_publisher"
 require_relative "lib/homebrew_tap/github_cli"
@@ -58,10 +59,19 @@ task :lint do
   sh "yamllint", "--strict", "."
 end
 
-desc "Audit every formula and cask online with the strict rules"
+def audit_targets
+  base = ENV.fetch("AUDIT_BASE", "")
+  return [["--tap", TAP]] if base.empty?
+
+  reporting_errors { HomebrewTap::ChangedPackages.new(repo_dir: Dir.pwd, tap: TAP).audit_targets(base) }
+end
+
+desc "Audit online with the strict rules every formula and cask, or those changed since AUDIT_BASE"
 task audit: "tap:sync" do
   reporting_errors { tap_checkout.verify }
-  sh "brew", "audit", "--strict", "--online", "--except=#{AUDIT_SKIPS.join(",")}", "--tap", TAP
+  targets = audit_targets
+  puts "no formula or cask changed since #{ENV.fetch("AUDIT_BASE")}" if targets.empty?
+  targets.each { |target| sh "brew", "audit", "--strict", "--online", "--except=#{AUDIT_SKIPS.join(",")}", *target }
 end
 
 namespace :formula do

@@ -192,7 +192,7 @@ homebrew-cask にはこれらのアプリの cask がありません。M-VAVE �
 
 - **私のツールのリリース。** ツールのリポジトリが新しいタグを付けて `formula-bump` の dispatch を送ります。tap はそのタグのアーカイブ、または dispatch が指定した場合はリリースに添付されたソースアーカイブをダウンロードし、中のバージョンがタグと一致することを確かめ、formula の `url` と `sha256` を書き換え、ソースからビルドしてテストを実行し、そのあとで初めて `main` にコミットします。現在のタグより古いタグの dispatch では何も変わりません。
 - **サードパーティのアプリ。** 1 日 3 回、各 cask、`aseprite`、`marsdev`、`maxcso`、`torrentzip`、`zsnes` を上流と比較し、新しいバージョンがあればプルリクエストを開きます。formula を変更するプルリクエストでは、その formula をソースからビルドしてテストを実行します。プルリクエストのチェックがすべて通ると、自動でマージされます。ランナーが確保できなかったなどで GitHub がチェックをキャンセルした場合は最大であと 2 回再実行し、1 日 3 回の巡回でチェックがすべて通ったプルリクエストをマージします。
-- **tap 自体。** CI はプッシュのたびに実行されます。Ubuntu と macOS でのテスト、ワークフローの lint、そして Homebrew の style チェックです。これとは別の upstream チェックが、1 日 3 回と formula や cask を変更するたびに、すべての formula と cask に対して Homebrew の厳格なオンライン監査を実行します。ダウンロードが消えたり変わったりしても数時間以内に専用のバッジに表示され、CI のバッジは赤くなりません。Dependabot は GitHub Actions と gem を平日に毎日確認し、そのプルリクエストも同じようにマージされます。Renovate はランナーのイメージと Ruby、Go のバージョンを 1 日 3 回確認し、そのプルリクエストは人がマージします。
+- **tap 自体。** CI はプッシュのたびに実行されます。Ubuntu と macOS でのテスト、ワークフローの lint、そして Homebrew の style チェックです。これとは別の upstream チェックが、1 日 3 回と formula や cask を変更するプッシュのたびに、すべての formula と cask に対して Homebrew の厳格なオンライン監査を実行します。ダウンロードが消えたり変わったりしても数時間以内に専用のバッジに表示され、CI のバッジは赤くなりません。プルリクエストでは、そのプルリクエストが変更した formula と cask だけを監査するため、壊れたダウンロードが 1 つあっても他の更新が止まることはありません。Dependabot は GitHub Actions と gem を平日に毎日確認し、そのプルリクエストも同じようにマージされます。Renovate はランナーのイメージと Ruby、Go のバージョンを 1 日 3 回確認し、そのプルリクエストは人がマージします。
 
 <a id="development"></a>
 
@@ -208,7 +208,7 @@ bundle exec rake hooks
 | `bundle exec rake test` | Minitest のテスト。すべてのファイルで行カバレッジと分岐カバレッジ 100% を必須とします |
 | `bundle exec rake lint` | ワークフローに actionlint、すべての YAML ファイルに yamllint |
 | `bundle exec rake style` | すべての formula、cask、Ruby ファイルに Homebrew の tap 用 style ルール |
-| `bundle exec rake audit` | すべての formula と cask に対する Homebrew の厳格なオンライン監査 |
+| `bundle exec rake audit` | すべての formula と cask に対する Homebrew の厳格なオンライン監査。`AUDIT_BASE` にコミットを指定すると、それ以降に変更されたものだけを監査 |
 | `bundle exec rake check` | lint、test、style |
 | `bundle exec rake hooks` | lint と test を実行する pre-commit フック |
 | `bundle exec rake formula:bump NAME=x TAG=vX.Y.Z` | bump ワークフローと同じように `Formula/x.rb` をリリースに向けます |

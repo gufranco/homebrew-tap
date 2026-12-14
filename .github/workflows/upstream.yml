@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   audit:
-    name: audit every formula and cask online
+    name: audit formulae and casks online
     runs-on: macos-26
     timeout-minutes: 30
     steps:
@@ -41,5 +41,7 @@ jobs:
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1.349.0
         with:
           bundler-cache: true
-      - name: Strict online audit of every download, checksum and homepage
+      - name: Strict online audit of every download, checksum and homepage, or of those a pull request changes
+        env:
+          AUDIT_BASE: ${{ github.event.pull_request.base.sha }}
         run: bundle exec rake audit
