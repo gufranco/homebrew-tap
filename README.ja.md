@@ -48,6 +48,7 @@ gufranco/tap/zsnes
 
 gufranco/tap/azahar
 gufranco/tap/furnace
+gufranco/tap/huion-tablet
 gufranco/tap/lazpaint
 gufranco/tap/ldtk
 gufranco/tap/libresprite
@@ -178,10 +179,11 @@ homebrew-cask にはこれらのプラグインの cask がありません。各
 
 ### デバイス用ソフトウェア
 
-homebrew-cask にはこれらのアプリの cask がありません。M-VAVE の楽器やエフェクターの設定と更新に使います。各 cask はメーカーが署名し公証を受けたビルドをインストールします。
+homebrew-cask にはこれらのアプリの cask がありません。M-VAVE の楽器やエフェクター、Huion のペンタブレットの設定と更新に使います。各 cask はメーカーが署名し公証を受けたビルドをインストールします。
 
 | Cask | 内容 |
 |:-----|:-----|
+| [huion-tablet](https://www.huion.com/download) | Inspiroy H320M などの Huion ペンタブレットと液晶ペンタブレット用のドライバーと設定アプリ |
 | [m-vave-cubesuite](https://www.m-vave.com/download.html) | M-VAVE のルーパー、Cube Baby アンプ、H8、Chocolate、Cube Sugar、IR Box 用のエディタ。Rosetta 2 で動作します |
 | [m-vave-m-upgrade](https://www.m-vave.com/download.html) | M-VAVE のエフェクターと SMK-37 キーボード用のファームウェア更新ツール。macOS 12 が必要です |
 | [m-vave-midi-suite](https://www.m-vave.com/download.html) | M-VAVE の SMK キーボードと SMC-PAD、SMC-Mixer コントローラ用のエディタ |

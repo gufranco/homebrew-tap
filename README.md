@@ -48,6 +48,7 @@ gufranco/tap/zsnes
 
 gufranco/tap/azahar
 gufranco/tap/furnace
+gufranco/tap/huion-tablet
 gufranco/tap/lazpaint
 gufranco/tap/ldtk
 gufranco/tap/libresprite
@@ -178,10 +179,11 @@ homebrew-cask has no cask for these plugins. Each cask installs the developer's 
 
 ### Device software
 
-homebrew-cask has no cask for these apps, which set up and update M-VAVE instruments and effects. Each cask installs the vendor's signed and notarized build.
+homebrew-cask has no cask for these apps, which set up and update M-VAVE instruments and effects and Huion pen tablets. Each cask installs the vendor's signed and notarized build.
 
 | Cask | What it is |
 |:-----|:-----------|
+| [huion-tablet](https://www.huion.com/download) | Huion's driver and settings app for its pen tablets and pen displays, such as the Inspiroy H320M |
 | [m-vave-cubesuite](https://www.m-vave.com/download.html) | Editor for the M-VAVE loopers, Cube Baby amplifiers, H8, Chocolate, Cube Sugar and IR Box; runs under Rosetta 2 |
 | [m-vave-m-upgrade](https://www.m-vave.com/download.html) | Firmware updater for the M-VAVE effects pedals and SMK-37 keyboards; needs macOS 12 |
 | [m-vave-midi-suite](https://www.m-vave.com/download.html) | Editor for the M-VAVE SMK keyboards and the SMC-PAD and SMC-Mixer controllers |

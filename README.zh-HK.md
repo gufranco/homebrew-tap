@@ -48,6 +48,7 @@ gufranco/tap/zsnes
 
 gufranco/tap/azahar
 gufranco/tap/furnace
+gufranco/tap/huion-tablet
 gufranco/tap/lazpaint
 gufranco/tap/ldtk
 gufranco/tap/libresprite
@@ -178,10 +179,11 @@ homebrew-cask 沒有這些插件的 cask。每個 cask 安裝開發者簽署並�
 
 ### 裝置軟件
 
-homebrew-cask 沒有這些應用程式的 cask，它們用於設定及更新 M-VAVE 的樂器和效果器。每個 cask 安裝廠商簽署並經過公證的建置。
+homebrew-cask 沒有這些應用程式的 cask，它們用於設定及更新 M-VAVE 的樂器和效果器以及 Huion 繪圖板。每個 cask 安裝廠商簽署並經過公證的建置。
 
 | Cask | 簡介 |
 |:-----|:-----|
+| [huion-tablet](https://www.huion.com/download) | Huion 繪圖板及繪圖顯示器（例如 Inspiroy H320M）的驅動程式及設定應用程式 |
 | [m-vave-cubesuite](https://www.m-vave.com/download.html) | M-VAVE 循環器、Cube Baby 音箱、H8、Chocolate、Cube Sugar 及 IR Box 的編輯器；經 Rosetta 2 執行 |
 | [m-vave-m-upgrade](https://www.m-vave.com/download.html) | M-VAVE 效果器及 SMK-37 鍵盤的韌體更新工具；需要 macOS 12 |
 | [m-vave-midi-suite](https://www.m-vave.com/download.html) | M-VAVE SMK 鍵盤以及 SMC-PAD、SMC-Mixer 控制器的編輯器 |

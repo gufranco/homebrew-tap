@@ -48,6 +48,7 @@ gufranco/tap/zsnes
 
 gufranco/tap/azahar
 gufranco/tap/furnace
+gufranco/tap/huion-tablet
 gufranco/tap/lazpaint
 gufranco/tap/ldtk
 gufranco/tap/libresprite
@@ -178,10 +179,11 @@ homebrew-cask 没有这些插件的 cask。每个 cask 安装开发者签名并�
 
 ### 设备软件
 
-homebrew-cask 没有这些应用的 cask，它们用于设置和更新 M-VAVE 的乐器和效果器。每个 cask 安装厂商签名并经过公证的构建。
+homebrew-cask 没有这些应用的 cask，它们用于设置和更新 M-VAVE 的乐器和效果器以及 Huion 数位板。每个 cask 安装厂商签名并经过公证的构建。
 
 | Cask | 简介 |
 |:-----|:-----|
+| [huion-tablet](https://www.huion.com/download) | Huion 数位板和数位屏（例如 Inspiroy H320M）的驱动程序和设置应用 |
 | [m-vave-cubesuite](https://www.m-vave.com/download.html) | M-VAVE 循环器、Cube Baby 音箱、H8、Chocolate、Cube Sugar 和 IR Box 的编辑器；通过 Rosetta 2 运行 |
 | [m-vave-m-upgrade](https://www.m-vave.com/download.html) | M-VAVE 效果器和 SMK-37 键盘的固件更新工具；需要 macOS 12 |
 | [m-vave-midi-suite](https://www.m-vave.com/download.html) | M-VAVE SMK 键盘以及 SMC-PAD、SMC-Mixer 控制器的编辑器 |
