@@ -39,7 +39,7 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: brew uninstall --formula --ignore-dependencies --force azure-cli
-      - uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2
         with:
           token: ${{ github.token }}
       - name: Unlink the runner's default openssl@3 so a dependency on openssl@4 links cleanly
