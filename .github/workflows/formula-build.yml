@@ -46,6 +46,10 @@ jobs:
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew unlink openssl@3
+      - name: Install the livecheck gems so test-bot reads clean JSON from brew livecheck
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: brew install-bundler-gems --add-groups=livecheck
       - name: Build every formula the pull request changes and run its test block
         if: github.event_name == 'pull_request'
         run: brew test-bot --only-formulae --tap=gufranco/tap
