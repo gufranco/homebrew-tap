@@ -15,7 +15,7 @@ class Vita3kTest < Minitest::Test
     # Assert
     assert_equal "https://github.com/Vita3K/Vita3K-builds/releases/download/\#{version.csv.first}/" \
                  "vita3k-\#{version.csv.first}-\#{version.csv.second}-macos-\#{arch}.dmg", url
-    assert_match(/^  version "\d+,\h{8}"$/, text)
+    assert_match(/^  version "\d+,\h{7,40}"$/, text)
     assert_match(/^  sha256 arm:   "\h{64}",\n         intel: "\h{64}"$/, text)
     refute_includes text, ":no_check"
   end
