@@ -3,8 +3,8 @@
 class Shiwake < Formula
   desc "Sort the files of a folder into A to Z subfolders by their first letter"
   homepage "https://github.com/gufranco/shiwake"
-  url "https://github.com/gufranco/shiwake/archive/refs/tags/v1.3.1.tar.gz"
-  sha256 "4ed4a83aee145ff717d21dd263d25357443b78257179c0c57daef9140c7fa76e"
+  url "https://github.com/gufranco/shiwake/archive/refs/tags/v1.3.2.tar.gz"
+  sha256 "b1b5a74ea7abe91b61e4460509556e82a9e8774afac9eeab808e4542be68204f"
   license "MIT"
   head "https://github.com/gufranco/shiwake.git", branch: "main"
 
