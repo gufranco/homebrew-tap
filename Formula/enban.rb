@@ -3,8 +3,8 @@
 class Enban < Formula
   desc "Write, read, build and verify CD, DVD and Blu-ray discs in a terminal app"
   homepage "https://github.com/gufranco/enban"
-  url "https://github.com/gufranco/enban/archive/refs/tags/v1.9.0.tar.gz"
-  sha256 "094e46c1510cb26ce3e21f1b6b1d04d26ab277d09faadd2ccbe02b8538fec0a7"
+  url "https://github.com/gufranco/enban/archive/refs/tags/v1.9.1.tar.gz"
+  sha256 "093fbc24f6a383d652f40998f10e9ea00651f9807c492353a504616c02492575"
   license "MIT"
   head "https://github.com/gufranco/enban.git", branch: "main"
 
