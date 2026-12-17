@@ -3,8 +3,8 @@
 class Jimaku < Formula
   desc "Download subtitles for videos and save them as UTF-8"
   homepage "https://github.com/gufranco/jimaku"
-  url "https://github.com/gufranco/jimaku/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "a04a62df47a56ed616cb1ebafbc8f232437877741042483e46fc2aab3ac3fa05"
+  url "https://github.com/gufranco/jimaku/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "eb15ab671cbe6ebc1920ac4648de50fb62212098974b6f5999071cebb1abeae5"
   license "MIT"
   head "https://github.com/gufranco/jimaku.git", branch: "main"
 
