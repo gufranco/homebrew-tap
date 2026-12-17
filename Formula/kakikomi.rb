@@ -3,8 +3,8 @@
 class Kakikomi < Formula
   desc "Write disk images to removable media, verified chunk by chunk, never mounted"
   homepage "https://github.com/gufranco/kakikomi"
-  url "https://github.com/gufranco/kakikomi/archive/refs/tags/v4.1.1.tar.gz"
-  sha256 "094fa29a2b32edddf931f7eaf3b4ace29101dad986369c2833ce9185368b0818"
+  url "https://github.com/gufranco/kakikomi/archive/refs/tags/v4.1.2.tar.gz"
+  sha256 "262358a458aeac8e63fc0530bb4c35bfc5751375dca674b476245ab7d4e78ae6"
   license "MIT"
   head "https://github.com/gufranco/kakikomi.git", branch: "main"
 
