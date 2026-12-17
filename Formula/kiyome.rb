@@ -3,8 +3,8 @@
 class Kiyome < Formula
   desc "Wipe removable media and verify every chunk, catching bad bit lines"
   homepage "https://github.com/gufranco/kiyome"
-  url "https://github.com/gufranco/kiyome/archive/refs/tags/v2.2.1.tar.gz"
-  sha256 "de3ac672572fffaeb6db17081933419437beb6523f3817caf00fc31c6814b61c"
+  url "https://github.com/gufranco/kiyome/archive/refs/tags/v2.2.2.tar.gz"
+  sha256 "2368ee12654d5b54087966ed97252be05367bf6cd1f2b8786ae2f1020fb1acab"
   license "MIT"
   head "https://github.com/gufranco/kiyome.git", branch: "main"
 
