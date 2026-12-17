@@ -3,8 +3,8 @@
 class Nazuke < Formula
   desc "Give long file names short, readable, unique 8.3 names"
   homepage "https://github.com/gufranco/nazuke"
-  url "https://github.com/gufranco/nazuke/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "5b810ae845d7f13b1bb53698a6d3a210c6386e9d6878ed4e9810ebc336c3ff66"
+  url "https://github.com/gufranco/nazuke/archive/refs/tags/v1.1.2.tar.gz"
+  sha256 "9b2bf0ffe9b20998c39eb744d63249499eb5bcff38f5753296aa4692709c4e68"
   license "MIT"
   head "https://github.com/gufranco/nazuke.git", branch: "main"
 
