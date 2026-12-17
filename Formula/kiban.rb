@@ -3,8 +3,8 @@
 class Kiban < Formula
   desc "Run Docker and the local databases a project needs at full speed"
   homepage "https://github.com/gufranco/kiban"
-  url "https://github.com/gufranco/kiban/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "149464f4e781d38878c41f2bc401843521b96ad3bd4a57bef56a84731b57c6a0"
+  url "https://github.com/gufranco/kiban/archive/refs/tags/v1.1.2.tar.gz"
+  sha256 "0781bdce8a48802757ffe3b0a042f3223db490c18af8782796b545d36162d9e0"
   license "MIT"
   head "https://github.com/gufranco/kiban.git", branch: "main"
 
