@@ -3,8 +3,8 @@
 class Maeyomi < Formula
   desc "Print playable cards for Barcode Battler machines and barcode games"
   homepage "https://github.com/gufranco/maeyomi"
-  url "https://github.com/gufranco/maeyomi/archive/refs/tags/v1.24.3.tar.gz"
-  sha256 "1dde4a79ab092300da9246681b32e433308706c3eb3c832910507ef4fd8bfc9f"
+  url "https://github.com/gufranco/maeyomi/archive/refs/tags/v1.24.4.tar.gz"
+  sha256 "157867f04b73e3b1753d488ae50efdda2fea57046b137f7d7415d052a6630ff5"
   license "MIT"
   head "https://github.com/gufranco/maeyomi.git", branch: "main"
 
