@@ -3,8 +3,8 @@
 class Yakitsuke < Formula
   desc "Turn any video into Video CD images with subtitles that stay readable"
   homepage "https://github.com/gufranco/yakitsuke"
-  url "https://github.com/gufranco/yakitsuke/archive/refs/tags/v1.7.1.tar.gz"
-  sha256 "39307c7d9c92f0a1e946974d322107c8a9e8e011ac60853cf07f3202a126f2f9"
+  url "https://github.com/gufranco/yakitsuke/archive/refs/tags/v1.7.2.tar.gz"
+  sha256 "7b2c1ee67894de2f7e6c3a2a422f0fcdceb5d8a359db278d8ab6968ec26bd73d"
   license "MIT"
   head "https://github.com/gufranco/yakitsuke.git", branch: "main"
 
