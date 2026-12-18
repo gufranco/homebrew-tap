@@ -3,8 +3,8 @@
 class Fusho < Formula
   desc "Send an encrypted message through any chat, using a GitHub username"
   homepage "https://github.com/gufranco/fusho"
-  url "https://github.com/gufranco/fusho/archive/refs/tags/v3.1.2.tar.gz"
-  sha256 "6fe598dcb6335a458406119972cf9ce831faf7483982555fb436a31979ae7893"
+  url "https://github.com/gufranco/fusho/archive/refs/tags/v3.1.3.tar.gz"
+  sha256 "f62c16bbfd79cc5a7f2b57abfc56a7831434fa76688ec663ff1d7c548922c26f"
   license "MIT"
   head "https://github.com/gufranco/fusho.git", branch: "main"
 
