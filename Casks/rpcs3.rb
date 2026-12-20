@@ -8,8 +8,8 @@ cask "rpcs3" do
     url "https://github.com/RPCS3/rpcs3-binaries-mac-arm64/releases/download/build-#{version.csv.second}/rpcs3-v#{version.csv.first}-#{version.csv.third}_macos_aarch64.7z"
   end
   on_intel do
-    version "0.0.44-20776,ffbb3493f8d33e1fbabec40182d5292a3cdc69ef,ffbb3493"
-    sha256 "402a0a0009df3d8261ba3109142736f358341458a5a8b746a6a196c6165cd1d8"
+    version "0.0.44-20780,c2eb645911513ecfacdb97c0cdf04a190b27d289,c2eb6459"
+    sha256 "879c18ded3811e5e318a5997ecb5d8571089e54dec0be2f0f96573852146c193"
 
     url "https://github.com/RPCS3/rpcs3-binaries-mac/releases/download/build-#{version.csv.second}/rpcs3-v#{version.csv.first}-#{version.csv.third}_macos.7z"
   end
