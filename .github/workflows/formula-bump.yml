@@ -45,7 +45,7 @@ jobs:
         with:
           client-id: ${{ secrets.TAP_APP_ID }}
           private-key: ${{ secrets.TAP_APP_PRIVATE_KEY }}
-      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2
+      - uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2
         with:
           token: ${{ steps.app-token.outputs.token }}
       - name: Unlink the runner's default openssl@3 so a dependency on openssl@4 links cleanly
