@@ -17,8 +17,14 @@ class FakeGh
       in ["pr", "list"] then list(state, flags(args.drop(2)))
       in ["pr", "view"] then view(state, args[2])
       in ["pr", "merge"] then merge(state, args[2], flags(args.drop(3)))
+      in ["run", "list"]
+        options = flags(args.drop(2))
+        runs = state["runs"].values.select { |run| run["headBranch"] == options["--branch"] }
+        puts(JSON.generate(runs.last(options["--limit"].to_i).reverse
+                               .map { |run| run.slice(*options["--json"].split(",")) }))
+        0
       in ["run", "view"]
-        puts(JSON.generate(state["runs"].fetch(args[2]).slice("attempt", "status")))
+        puts(JSON.generate(state["runs"].fetch(args[2]).slice(*flags(args.drop(3))["--json"].split(","))))
         0
       in ["run", "rerun"] then rerun(state, args[2])
       else
@@ -77,6 +83,7 @@ class FakeGh
     end
 
     run["status"] = "queued"
+    run["conclusion"] = ""
     run["attempt"] += 1
     state["reruns"] << id
     0

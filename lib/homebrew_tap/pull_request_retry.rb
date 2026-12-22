@@ -3,10 +3,10 @@
 require "json"
 require_relative "error"
 require_relative "pull_request_merge"
+require_relative "run_retry"
 
 module HomebrewTap
   class PullRequestRetry
-    MAX_ATTEMPTS = 3
     CANCELLED = "CANCELLED"
     FIELDS = "number,author,statusCheckRollup,isCrossRepository"
     RUN_ID = %r{/actions/runs/(\d+)/}
@@ -17,6 +17,7 @@ module HomebrewTap
       @repo = repo
       @github = github
       @out = out
+      @retry = RunRetry.new(repo:, github:, out:)
       freeze
     end
 
@@ -33,39 +34,8 @@ module HomebrewTap
                                         .filter_map { |check| check["detailsUrl"].to_s[RUN_ID, 1] }
                                         .uniq
         @out.puts("pull request #{number} has no cancelled checks") if runs.empty?
-        runs.each { |run| rerun(number, run) }
+        runs.each { |run| @retry.rerun(run, subject: "pull request #{number}") }
       end
-    end
-
-    private
-
-    def rerun(number, run)
-      found = view(run)
-      return already_running(number, run) if running?(found)
-      return start(number, run) if found["attempt"] < MAX_ATTEMPTS
-
-      @out.puts("::warning::run #{run} of pull request #{number} was cancelled on all #{MAX_ATTEMPTS} attempts")
-    end
-
-    def start(number, run)
-      @github.run("run", "rerun", run, "--repo", @repo, "--failed")
-      @out.puts("reran the cancelled jobs of run #{run} for pull request #{number}")
-    rescue Error
-      raise unless running?(view(run))
-
-      already_running(number, run)
-    end
-
-    def already_running(number, run)
-      @out.puts("run #{run} of pull request #{number} is already running again")
-    end
-
-    def view(run)
-      JSON.parse(@github.run("run", "view", run, "--repo", @repo, "--json", "attempt,status"))
-    end
-
-    def running?(found)
-      found["status"] != "completed"
     end
   end
 end

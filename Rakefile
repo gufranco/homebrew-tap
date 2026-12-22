@@ -5,6 +5,7 @@ require_relative "lib/homebrew_tap/changed_packages"
 require_relative "lib/homebrew_tap/formula_bump"
 require_relative "lib/homebrew_tap/formula_publisher"
 require_relative "lib/homebrew_tap/github_cli"
+require_relative "lib/homebrew_tap/main_branch_retry"
 require_relative "lib/homebrew_tap/pull_request_merge"
 require_relative "lib/homebrew_tap/pull_request_retry"
 require_relative "lib/homebrew_tap/release"
@@ -126,6 +127,16 @@ namespace :pr do
     reporting_errors do
       github = HomebrewTap::GitHubCli.new
       HomebrewTap::PullRequestRetry.new(repo: ENV.fetch("REPO", ""), github:, out: $stdout).retry_cancelled
+    end
+  end
+end
+
+namespace :main do
+  desc "Rerun the latest run of each workflow on main in REPO that no runner picked up, up to three attempts"
+  task :retry do
+    reporting_errors do
+      github = HomebrewTap::GitHubCli.new
+      HomebrewTap::MainBranchRetry.new(repo: ENV.fetch("REPO", ""), github:, out: $stdout).retry_cancelled
     end
   end
 end

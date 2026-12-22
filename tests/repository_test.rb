@@ -114,6 +114,20 @@ class RepositoryTest < Minitest::Test
     assert_equal [], unwatched
   end
 
+  def test_the_sweep_follows_every_workflow_that_runs_on_main
+    # Arrange
+    spec = workflow("bot-merge.yml")
+    watched = spec[WORKFLOW_TRIGGERS]["workflow_run"]["workflows"]
+    others = workflow_files.map { |file| workflow(file)["name"] } - [spec["name"]]
+
+    # Act
+    commands = run_commands("bot-merge.yml")
+
+    # Assert
+    assert_equal others.sort, watched.sort
+    assert_equal 1, commands.count("bundle exec rake main:retry")
+  end
+
   def test_no_cask_declares_a_nested_container_a_verified_url_or_an_unpinned_download
     # Arrange
     files = Dir[File.join(ROOT, "Casks", "*.rb")]

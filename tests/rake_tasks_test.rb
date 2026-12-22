@@ -136,6 +136,35 @@ class RakeTasksTest < Minitest::Test
     assert_equal "homebrew-tap: repository #{env["REPO"]} is not owner/name\n", err
   end
 
+  def test_main_retry_reruns_a_workflow_no_runner_picked_up
+    # Arrange
+    github = GitHubFixture.new
+    run = github.main_run("ci", jobs: ["cancelled"])
+    env = { "PATH" => "#{github.bin_dir}:#{ENV.fetch("PATH")}", "REPO" => github.repo }
+
+    # Act
+    out, err, status = rake("main:retry", env:, dir: Dir.pwd)
+
+    # Assert
+    assert_equal ["", 0], [err, status.exitstatus]
+    assert_equal "reran the cancelled jobs of run #{run} for ci on main\n", out
+    assert_equal [run], github.reruns
+  ensure
+    github.remove
+  end
+
+  def test_main_retry_stops_with_the_reason_when_the_repository_is_malformed
+    # Arrange
+    env = { "REPO" => Faker::Internet.slug(glue: "-") }
+
+    # Act
+    _out, err, status = rake("main:retry", env:, dir: Dir.pwd)
+
+    # Assert
+    assert_equal 1, status.exitstatus
+    assert_equal "homebrew-tap: repository #{env["REPO"]} is not owner/name\n", err
+  end
+
   def test_hooks_installs_a_pre_commit_hook_that_runs_lint_and_tests
     # Arrange
     dir = Dir.mktmpdir("homebrew-tap-hooks")

@@ -3,7 +3,7 @@ name: bot-merge
 
 on:
   workflow_run:
-    workflows: [ci, upstream, formula-build]
+    workflows: [ci, upstream, formula-build, formula-bump, update-casks]
     types: [completed]
   schedule:
     - cron: "47 7,15,23 * * *"
@@ -51,6 +51,7 @@ jobs:
     name: rerun cancelled checks and merge green bot pull requests
     if: >-
       github.event_name != 'workflow_run'
+      || github.event.workflow_run.conclusion == 'failure'
       || (github.event.workflow_run.event == 'pull_request'
           && github.event.workflow_run.conclusion != 'success')
     runs-on: ubuntu-26.04
@@ -74,6 +75,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: bundle exec rake pr:retry
+      - name: Rerun the latest run of each workflow on main that no runner picked up
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: bundle exec rake main:retry
       - uses: actions/create-github-app-token@v3.5.0
         id: app-token
         with:

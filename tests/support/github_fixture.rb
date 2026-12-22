@@ -47,9 +47,14 @@ class GitHubFixture
   def workflow_run(attempt: 1, status: "completed", **flags)
     state = read
     id = Faker::Number.number(digits: 11).to_s
-    state["runs"][id] = { "attempt" => attempt, "status" => status }.merge(flags)
+    state["runs"][id] = { "databaseId" => id.to_i, "attempt" => attempt, "status" => status }.merge(flags)
     File.write(@state, JSON.generate(state))
     id
+  end
+
+  def main_run(workflow, jobs:, event: "push", conclusion: "failure", attempt: 1)
+    workflow_run(attempt:, "headBranch" => "main", "workflowName" => workflow, "event" => event,
+                 "conclusion" => conclusion, "jobs" => jobs.map { |result| { "conclusion" => result } })
   end
 
   def reruns
@@ -57,7 +62,7 @@ class GitHubFixture
   end
 
   def run_state(id)
-    read["runs"].fetch(id)
+    read["runs"].fetch(id).slice("attempt", "status")
   end
 
   def status_context(context, state: "SUCCESS")

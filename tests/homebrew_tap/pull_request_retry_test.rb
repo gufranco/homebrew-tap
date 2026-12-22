@@ -78,7 +78,7 @@ class PullRequestRetryTest < Minitest::Test
 
   def test_stops_with_a_warning_after_the_last_attempt
     # Arrange
-    run = @github.workflow_run(attempt: HomebrewTap::PullRequestRetry::MAX_ATTEMPTS)
+    run = @github.workflow_run(attempt: HomebrewTap::RunRetry::MAX_ATTEMPTS)
     @github.open_pull(checks: [@github.check_run("test", conclusion: "CANCELLED", run:)])
 
     # Act
