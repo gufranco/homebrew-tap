@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "opencore-patcher@beta" do
-  version "3.0.0-rc.5"
-  sha256 "0a604e738b83ca36a7392cad20e329057033122261db9dc4d8e9135fc5d8430c"
+  version "3.0.0-rc.6"
+  sha256 "736d2dd77c15b89ace4611adf75ef536605071a9a7c372877c8e830227494a3b"
 
   url "https://github.com/dortania/OpenCore-Legacy-Patcher/releases/download/#{version}/OpenCore-Patcher.pkg"
   name "OpenCore Legacy Patcher"
