@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "m-vave-midi-suite" do
-  version "2026.12.11.072625"
-  sha256 "a2ed4aa91c7815f6f4a7e26b42a885bbf86d0c1e69d01459c567c76df6ceb536"
+  version "2026.12.25.011234"
+  sha256 "28e8db68b61650f761d40bb88e085f48b0041acd3ec59f23ada1cfa02b0fa427"
 
   url "https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/pc/MidiSuite_new.dmg?v=#{version}"
   name "Midi Suite"
