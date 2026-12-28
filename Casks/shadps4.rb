@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "shadps4" do
-  version "0.21.0"
-  sha256 "391b585d3131ebf69c585410349117d9436e529151e430156c02f7ffde364b8f"
+  version "0.22.0"
+  sha256 "7d4eeb8182b3177ce888363edce0424beee1353a083efedde0074aea77ba199b"
 
   url "https://github.com/shadps4-emu/shadPS4/releases/download/v.#{version}/shadps4-macos-sdl-#{version}.zip"
   name "shadPS4"
