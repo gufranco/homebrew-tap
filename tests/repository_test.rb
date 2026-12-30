@@ -14,6 +14,8 @@ class RepositoryTest < Minitest::Test
   CORE_REMOTE = "https://github.com/Homebrew/homebrew-core"
   CORE_TAP_PATH = "/opt/homebrew/Library/Taps/homebrew/homebrew-core"
   FORBIDDEN_CASK_STANZA = /^\s*(?:container nested:|verified:|version :latest|sha256 :no_check)/
+  PACKAGE_ROW = /^\| \[([^\]]+)\]\([^)]+\) \| (formula|cask) \|/
+  PACKAGE_COUNTS = /^\d+ .*formula.*$/
   LIVECHECK_PLAIN_URL = Regexp.new('livecheck do\s+url "http:').freeze
 
   def test_every_formula_and_cask_is_listed_in_every_readme
@@ -28,6 +30,41 @@ class RepositoryTest < Minitest::Test
 
     # Assert
     assert_equal [], missing
+  end
+
+  def test_every_readme_lists_each_package_once_with_its_type
+    # Arrange
+    packages = definitions("Formula").map { |name| [name, "formula"] } +
+               definitions("Casks").map { |name| [name, "cask"] }
+
+    # Act
+    listed = READMES.map { |readme| categories(readme).flatten(1).sort }
+
+    # Assert
+    assert_equal [packages.sort] * READMES.size, listed
+  end
+
+  def test_every_readme_groups_the_packages_into_the_same_categories
+    # Arrange
+    english = categories("README.md")
+
+    # Act
+    translated = READMES.drop(1).map { |readme| categories(readme) }
+
+    # Assert
+    refute_empty english
+    assert_equal [english] * translated.size, translated
+  end
+
+  def test_every_readme_states_how_many_formulae_and_casks_there_are
+    # Arrange
+    counts = [definitions("Formula").size, definitions("Casks").size].map(&:to_s)
+
+    # Act
+    stated = READMES.map { |readme| File.read(File.join(ROOT, readme))[PACKAGE_COUNTS].scan(/\d+/) }
+
+    # Assert
+    assert_equal [counts] * READMES.size, stated
   end
 
   def test_every_third_party_formula_has_a_scheduled_version_check
@@ -219,6 +256,11 @@ class RepositoryTest < Minitest::Test
 
   def definitions(folder)
     Dir[File.join(ROOT, folder, "*.rb")].map { |file| File.basename(file, ".rb") }
+  end
+
+  def categories(readme)
+    sections = File.read(File.join(ROOT, readme)).split(/^### /)
+    sections.map { |section| section.scan(PACKAGE_ROW) }.reject(&:empty?)
   end
 
   def workflow_files
