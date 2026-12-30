@@ -18,7 +18,7 @@ English | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁�
 
 </div>
 
-21 formulae, 18 casks, and the Ruby code that keeps them current. Tapping it is a small clone: it holds formula and cask definitions, never project source.
+22 formulae, 21 casks, and the Ruby code that keeps them current. Tapping it is a small clone: it holds formula and cask definitions, never project source.
 
 ---
 
@@ -41,12 +41,15 @@ gufranco/tap/marsdev
 gufranco/tap/maxcso
 gufranco/tap/nazuke
 gufranco/tap/nisemono
+gufranco/tap/redumper
 gufranco/tap/shiwake
 gufranco/tap/torrentzip
 gufranco/tap/yakitsuke
 gufranco/tap/zsnes
 
 gufranco/tap/azahar
+gufranco/tap/famistudio
+gufranco/tap/flycast
 gufranco/tap/furnace
 gufranco/tap/huion-tablet
 gufranco/tap/lazpaint
@@ -56,6 +59,7 @@ gufranco/tap/lmms
 gufranco/tap/m-vave-cubesuite
 gufranco/tap/m-vave-m-upgrade
 gufranco/tap/m-vave-midi-suite
+gufranco/tap/melonds
 gufranco/tap/mesen
 gufranco/tap/opencore-patcher@beta
 gufranco/tap/pikopixel
@@ -130,14 +134,16 @@ The command-line tools that share one interface, described in each tool's `FAMIL
 | [torrentzip](https://github.com/0-wiz-0/trrntzip) | Rezips archives into the canonical, reproducible TorrentZip form; the command is `trrntzip` |
 | [aseprite](https://www.aseprite.org/) | Builds the Aseprite sprite editor from its published source and the matching prebuilt Skia, which you are licensed to do for personal use; the build takes a while |
 | [marsdev](https://github.com/andwn/marsdev) | Builds the Marsdev toolchain for Sega Mega Drive homebrew, GCC for the 68000 with SGDK; `source $(brew --prefix marsdev)/libexec/mars/mars.sh` sets `MARSDEV` and `GDK`; the build takes a while |
+| [redumper](https://github.com/superg/redumper) | Dumps CDs, DVDs, HD DVDs and Blu-ray discs from a drive, sector by sector, for preservation; the build takes a few minutes |
 | [zsnes](https://github.com/xyproto/zsnes) | Builds ZSNES, the Super Nintendo emulator, from the fork that ported its x86 assembly to C |
 
 ### Apps
 
-These casks were removed from homebrew-cask when the apps stopped passing notarization. They are unchanged and respect Gatekeeper.
+homebrew-cask removed these casks when the apps stopped passing notarization, and never had one for FamiStudio, which is not signed. They install the upstream builds unchanged and respect Gatekeeper.
 
 | Cask | What it is |
 |:-----|:-----------|
+| [famistudio](https://famistudio.org/) | Music editor for the NES and Famicom and their sound expansions; installs the .NET 8 runtime it needs |
 | [furnace](https://tildearrow.org/furnace/) | Multi-system chiptune tracker |
 | [lazpaint](https://bgrabitmap.github.io/lazpaint/) | Image editor with layers, filters and scripting; runs under Rosetta 2 |
 | [ldtk](https://ldtk.io/) | 2D level editor |
@@ -154,6 +160,8 @@ homebrew-cask only accepts apps that pass Gatekeeper, and the macOS builds of th
 | Cask | What it emulates |
 |:-----|:-----------------|
 | [azahar](https://azahar-emu.org/) | Nintendo 3DS; the successor to Citra and Lime3DS |
+| [flycast](https://github.com/flyinghead/flycast) | Dreamcast, Naomi and Atomiswave |
+| [melonds](https://melonds.kuribo64.net/) | Nintendo DS and DSi |
 | [mesen](https://github.com/nesdev-org/MesenCE) | NES, SNES, Game Boy, Game Boy Advance, PC Engine, Master System, Game Gear and WonderSwan; needs macOS 15 and installs SDL2 |
 | [rpcs3](https://rpcs3.net/) | PlayStation 3; needs macOS 15 |
 | [shadps4](https://shadps4.net/) | PlayStation 4; the command is `shadps4`, needs macOS 26 and runs under Rosetta 2 |

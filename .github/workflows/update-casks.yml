@@ -46,7 +46,8 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: >-
           brew bump --formula --open-pr --no-fork
-          gufranco/tap/aseprite gufranco/tap/maxcso gufranco/tap/torrentzip gufranco/tap/zsnes
+          gufranco/tap/aseprite gufranco/tap/maxcso gufranco/tap/redumper
+          gufranco/tap/torrentzip gufranco/tap/zsnes
       - name: Check marsdev, whose download is a pinned commit, against its release tags
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ steps.app-token.outputs.token }}

@@ -18,7 +18,7 @@
 
 </div>
 
-21 個 formula、18 個 cask，以及令它們保持最新的 Ruby 程式碼。tap 是一個很小的 clone：只包含 formula 和 cask 的定義，從不包含項目原始碼。
+22 個 formula、21 個 cask，以及令它們保持最新的 Ruby 程式碼。tap 是一個很小的 clone：只包含 formula 和 cask 的定義，從不包含項目原始碼。
 
 ---
 
@@ -41,12 +41,15 @@ gufranco/tap/marsdev
 gufranco/tap/maxcso
 gufranco/tap/nazuke
 gufranco/tap/nisemono
+gufranco/tap/redumper
 gufranco/tap/shiwake
 gufranco/tap/torrentzip
 gufranco/tap/yakitsuke
 gufranco/tap/zsnes
 
 gufranco/tap/azahar
+gufranco/tap/famistudio
+gufranco/tap/flycast
 gufranco/tap/furnace
 gufranco/tap/huion-tablet
 gufranco/tap/lazpaint
@@ -56,6 +59,7 @@ gufranco/tap/lmms
 gufranco/tap/m-vave-cubesuite
 gufranco/tap/m-vave-m-upgrade
 gufranco/tap/m-vave-midi-suite
+gufranco/tap/melonds
 gufranco/tap/mesen
 gufranco/tap/opencore-patcher@beta
 gufranco/tap/pikopixel
@@ -130,14 +134,16 @@ kakikomi doctor
 | [torrentzip](https://github.com/0-wiz-0/trrntzip) | 把壓縮檔重新封裝為標準、可重現的 TorrentZip 格式；指令名稱是 `trrntzip` |
 | [aseprite](https://www.aseprite.org/) | 以官方公開的原始碼及對應的預先編譯 Skia 建置 Aseprite 精靈編輯器，個人使用獲准如此建置；建置需時 |
 | [marsdev](https://github.com/andwn/marsdev) | 建置用於 SEGA Mega Drive 自製軟件的 Marsdev 工具鏈，即針對 68000 的 GCC 及 SGDK；`source $(brew --prefix marsdev)/libexec/mars/mars.sh` 會設定 `MARSDEV` 及 `GDK`；建置需時 |
+| [redumper](https://github.com/superg/redumper) | 從光碟機逐磁區轉儲 CD、DVD、HD DVD 及藍光光碟，用於保存；建置需要幾分鐘 |
 | [zsnes](https://github.com/xyproto/zsnes) | 從把 x86 組合語言移植到 C 的分支建置超級任天堂模擬器 ZSNES |
 
 ### 應用程式
 
-這些 cask 在應用程式無法通過公證後被 homebrew-cask 移除。它們未經修改，並遵從 Gatekeeper 的判斷。
+這些 cask 在應用程式無法通過公證後被 homebrew-cask 移除；未簽署的 FamiStudio 則從未有過 cask。它們原封不動安裝上游的建置，並遵從 Gatekeeper 的判斷。
 
 | Cask | 簡介 |
 |:-----|:-----|
+| [famistudio](https://famistudio.org/) | 面向 FC 及其擴充音源的音樂編輯器；會安裝所需的 .NET 8 執行環境 |
 | [furnace](https://tildearrow.org/furnace/) | 多機種晶片音樂編曲器 |
 | [lazpaint](https://bgrabitmap.github.io/lazpaint/) | 支援圖層、濾鏡及指令碼的圖像編輯器；經 Rosetta 2 執行 |
 | [ldtk](https://ldtk.io/) | 2D 關卡編輯器 |
@@ -154,6 +160,8 @@ homebrew-cask 只接受能通過 Gatekeeper 的應用程式，而這些模擬器
 | Cask | 模擬的機種 |
 |:-----|:-----|
 | [azahar](https://azahar-emu.org/) | 任天堂 3DS；Citra 及 Lime3DS 的後繼 |
+| [flycast](https://github.com/flyinghead/flycast) | Dreamcast、NAOMI 及 Atomiswave |
+| [melonds](https://melonds.kuribo64.net/) | 任天堂 DS 及 DSi |
 | [mesen](https://github.com/nesdev-org/MesenCE) | FC、超級任天堂、Game Boy、Game Boy Advance、PC Engine、Master System、Game Gear 及 WonderSwan；需要 macOS 15，並會安裝 SDL2 |
 | [rpcs3](https://rpcs3.net/) | PlayStation 3；需要 macOS 15 |
 | [shadps4](https://shadps4.net/) | PlayStation 4；指令名稱是 `shadps4`，需要 macOS 26，經 Rosetta 2 執行 |

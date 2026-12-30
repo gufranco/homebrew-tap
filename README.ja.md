@@ -18,7 +18,7 @@
 
 </div>
 
-21 個の formula、18 個の cask、そしてそれらを最新に保つ Ruby のコードです。tap は小さな clone で、formula と cask の定義だけを持ち、プロジェクトのソースは含みません。
+22 個の formula、21 個の cask、そしてそれらを最新に保つ Ruby のコードです。tap は小さな clone で、formula と cask の定義だけを持ち、プロジェクトのソースは含みません。
 
 ---
 
@@ -41,12 +41,15 @@ gufranco/tap/marsdev
 gufranco/tap/maxcso
 gufranco/tap/nazuke
 gufranco/tap/nisemono
+gufranco/tap/redumper
 gufranco/tap/shiwake
 gufranco/tap/torrentzip
 gufranco/tap/yakitsuke
 gufranco/tap/zsnes
 
 gufranco/tap/azahar
+gufranco/tap/famistudio
+gufranco/tap/flycast
 gufranco/tap/furnace
 gufranco/tap/huion-tablet
 gufranco/tap/lazpaint
@@ -56,6 +59,7 @@ gufranco/tap/lmms
 gufranco/tap/m-vave-cubesuite
 gufranco/tap/m-vave-m-upgrade
 gufranco/tap/m-vave-midi-suite
+gufranco/tap/melonds
 gufranco/tap/mesen
 gufranco/tap/opencore-patcher@beta
 gufranco/tap/pikopixel
@@ -130,14 +134,16 @@ kakikomi doctor
 | [torrentzip](https://github.com/0-wiz-0/trrntzip) | アーカイブを正規化された再現可能な TorrentZip 形式に再圧縮します。コマンド名は `trrntzip` です |
 | [aseprite](https://www.aseprite.org/) | 公開されているソースと対応するビルド済み Skia から Aseprite スプライトエディタをビルドします。個人利用ではこのビルドが許諾されています。ビルドには時間がかかります |
 | [marsdev](https://github.com/andwn/marsdev) | メガドライブ向け自作ソフトのための Marsdev ツールチェーンとして、68000 向けの GCC と SGDK をビルドします。`source $(brew --prefix marsdev)/libexec/mars/mars.sh` で `MARSDEV` と `GDK` を設定します。ビルドには時間がかかります |
+| [redumper](https://github.com/superg/redumper) | CD、DVD、HD DVD、Blu-ray ディスクを保存用にドライブからセクタ単位で吸い出します。ビルドには数分かかります |
 | [zsnes](https://github.com/xyproto/zsnes) | x86 アセンブリを C に移植したフォークから、スーパーファミコン・エミュレータ ZSNES をビルドします |
 
 ### アプリ
 
-これらの cask は、アプリが公証を通らなくなった時点で homebrew-cask から削除されたものです。内容は変更しておらず、Gatekeeper の判断に従います。
+これらの cask は、アプリが公証を通らなくなった時点で homebrew-cask から削除されたものです。署名のない FamiStudio の cask は、もともと homebrew-cask にありません。どれも上流のビルドをそのままインストールし、Gatekeeper の判断に従います。
 
 | Cask | 内容 |
 |:-----|:-----|
+| [famistudio](https://famistudio.org/) | ファミコンとその拡張音源のための音楽エディタ。必要な .NET 8 ランタイムもインストールします |
 | [furnace](https://tildearrow.org/furnace/) | 多機種対応のチップチューン・トラッカー |
 | [lazpaint](https://bgrabitmap.github.io/lazpaint/) | レイヤー、フィルター、スクリプトに対応した画像エディタ。Rosetta 2 で動作します |
 | [ldtk](https://ldtk.io/) | 2D レベルエディタ |
@@ -154,6 +160,8 @@ homebrew-cask は Gatekeeper を通るアプリしか受け付けず、これら
 | Cask | エミュレートする機種 |
 |:-----|:-----|
 | [azahar](https://azahar-emu.org/) | ニンテンドー 3DS。Citra と Lime3DS の後継です |
+| [flycast](https://github.com/flyinghead/flycast) | ドリームキャスト、NAOMI、Atomiswave |
+| [melonds](https://melonds.kuribo64.net/) | ニンテンドー DS と DSi |
 | [mesen](https://github.com/nesdev-org/MesenCE) | ファミコン、スーパーファミコン、ゲームボーイ、ゲームボーイアドバンス、PC エンジン、マスターシステム、ゲームギア、ワンダースワン。macOS 15 が必要で、SDL2 もインストールします |
 | [rpcs3](https://rpcs3.net/) | PlayStation 3。macOS 15 が必要です |
 | [shadps4](https://shadps4.net/) | PlayStation 4。コマンド名は `shadps4` で、macOS 26 が必要です。Rosetta 2 で動作します |
