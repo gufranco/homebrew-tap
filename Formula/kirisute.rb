@@ -3,8 +3,8 @@
 class Kirisute < Formula
   desc "Cut GBA, DS, DSi and 3DS ROMs and PSP ISOs down to their real size"
   homepage "https://github.com/gufranco/kirisute"
-  url "https://github.com/gufranco/kirisute/archive/refs/tags/v2.0.1.tar.gz"
-  sha256 "97c3acf89d5ee02d33abcbac9a0f34d294b0762d324febeb04ef5454616cb66b"
+  url "https://github.com/gufranco/kirisute/archive/refs/tags/v2.0.2.tar.gz"
+  sha256 "5ca118da8683bab3570aaf47d26217a85778c12b4b36c030aed7902a135353b2"
   license "MIT"
   head "https://github.com/gufranco/kirisute.git", branch: "main"
 
