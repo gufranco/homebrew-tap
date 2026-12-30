@@ -91,7 +91,7 @@ class MainBranchRetryTest < Minitest::Test
 
     # Assert
     assert_equal [], @github.reruns
-    assert_equal "::warning::run #{run} of upstream on main was cancelled on all 3 attempts\n", @out.string
+    assert_equal "::warning::run #{run} of upstream on main was cancelled on all 10 attempts\n", @out.string
   end
 
   def test_parallel_identical_retries_rerun_exactly_once
@@ -138,6 +138,7 @@ class MainBranchRetryTest < Minitest::Test
   private
 
   def retrier(out = @out, repo: @github.repo)
-    HomebrewTap::MainBranchRetry.new(repo:, github: HomebrewTap::GitHubCli.new(command: @github.command), out:)
+    HomebrewTap::MainBranchRetry.new(repo:, github: HomebrewTap::GitHubCli.new(command: @github.command), out:,
+                                        event: "schedule")
   end
 end

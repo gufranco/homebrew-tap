@@ -74,11 +74,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
         run: bundle exec rake pr:retry
       - name: Rerun the latest run of each workflow on main that no runner picked up
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
         run: bundle exec rake main:retry
       - uses: actions/create-github-app-token@v3.5.0
         id: app-token

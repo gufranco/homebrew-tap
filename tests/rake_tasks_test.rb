@@ -124,6 +124,24 @@ class RakeTasksTest < Minitest::Test
     github.remove
   end
 
+  def test_pr_retry_leaves_a_run_to_the_schedule_when_a_finished_workflow_started_it
+    # Arrange
+    github = GitHubFixture.new
+    run = github.workflow_run(attempt: 3)
+    github.open_pull(checks: [github.check_run("test", conclusion: "CANCELLED", run:)])
+    env = { "PATH" => "#{github.bin_dir}:#{ENV.fetch("PATH")}", "REPO" => github.repo, "EVENT" => "workflow_run" }
+
+    # Act
+    out, err, status = rake("pr:retry", env:, dir: Dir.pwd)
+
+    # Assert
+    assert_equal ["", 0], [err, status.exitstatus]
+    assert_equal "run #{run} of pull request 1 waits for the scheduled sweep after 3 attempts\n", out
+    assert_equal [], github.reruns
+  ensure
+    github.remove
+  end
+
   def test_pr_retry_stops_with_the_reason_when_the_repository_is_malformed
     # Arrange
     env = { "REPO" => Faker::Internet.slug(glue: "-") }

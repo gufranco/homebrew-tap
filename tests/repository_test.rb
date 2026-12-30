@@ -165,6 +165,17 @@ class RepositoryTest < Minitest::Test
     assert_equal 1, commands.count("bundle exec rake main:retry")
   end
 
+  def test_the_sweep_tells_each_retry_which_event_started_it
+    # Arrange
+    steps = workflow("bot-merge.yml")["jobs"].values.flat_map { |job| job["steps"] }
+
+    # Act
+    events = steps.select { |step| step["run"].to_s.end_with?(":retry") }.map { |step| step["env"]["EVENT"] }
+
+    # Assert
+    assert_equal ["${{ github.event_name }}"] * 2, events
+  end
+
   def test_no_cask_declares_a_nested_container_a_verified_url_or_an_unpinned_download
     # Arrange
     files = Dir[File.join(ROOT, "Casks", "*.rb")]

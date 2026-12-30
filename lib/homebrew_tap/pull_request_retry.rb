@@ -11,13 +11,13 @@ module HomebrewTap
     FIELDS = "number,author,statusCheckRollup,isCrossRepository"
     RUN_ID = %r{/actions/runs/(\d+)/}
 
-    def initialize(repo:, github:, out:)
+    def initialize(repo:, github:, out:, event:)
       raise Error, "repository #{repo} is not owner/name" unless PullRequestMerge::REPO.match?(repo)
 
       @repo = repo
       @github = github
       @out = out
-      @retry = RunRetry.new(repo:, github:, out:)
+      @retry = RunRetry.new(repo:, github:, out:, event:)
       freeze
     end
 

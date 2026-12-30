@@ -5,21 +5,27 @@ require_relative "error"
 
 module HomebrewTap
   class RunRetry
-    MAX_ATTEMPTS = 3
+    PROMPT_ATTEMPTS = 3
+    MAX_ATTEMPTS = 10
+    PROMPT_EVENT = "workflow_run"
 
-    def initialize(repo:, github:, out:)
+    def initialize(repo:, github:, out:, event:)
       @repo = repo
       @github = github
       @out = out
+      @limit = (event == PROMPT_EVENT) ? PROMPT_ATTEMPTS : MAX_ATTEMPTS
       freeze
     end
 
     def rerun(run, subject:)
       found = view(run)
       return already_running(run, subject) if running?(found)
-      return start(run, subject) if found["attempt"] < MAX_ATTEMPTS
 
-      @out.puts("::warning::run #{run} of #{subject} was cancelled on all #{MAX_ATTEMPTS} attempts")
+      attempt = found["attempt"]
+      return start(run, subject) if attempt < @limit
+      return left_to_schedule(run, subject, attempt) if attempt < MAX_ATTEMPTS
+
+      @out.puts("::warning::run #{run} of #{subject} was cancelled on all #{attempt} attempts")
     end
 
     private
@@ -31,6 +37,10 @@ module HomebrewTap
       raise unless running?(view(run))
 
       already_running(run, subject)
+    end
+
+    def left_to_schedule(run, subject, attempt)
+      @out.puts("run #{run} of #{subject} waits for the scheduled sweep after #{attempt} attempts")
     end
 
     def already_running(run, subject)

@@ -86,7 +86,7 @@ class PullRequestRetryTest < Minitest::Test
 
     # Assert
     assert_equal [], @github.reruns
-    assert_equal "::warning::run #{run} of pull request 1 was cancelled on all 3 attempts\n", @out.string
+    assert_equal "::warning::run #{run} of pull request 1 was cancelled on all 10 attempts\n", @out.string
   end
 
   def test_leaves_a_run_that_is_already_running_again
@@ -174,6 +174,7 @@ class PullRequestRetryTest < Minitest::Test
   private
 
   def retrier(out = @out, repo: @github.repo)
-    HomebrewTap::PullRequestRetry.new(repo:, github: HomebrewTap::GitHubCli.new(command: @github.command), out:)
+    HomebrewTap::PullRequestRetry.new(repo:, github: HomebrewTap::GitHubCli.new(command: @github.command), out:,
+                                         event: "schedule")
   end
 end

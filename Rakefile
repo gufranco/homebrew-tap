@@ -104,6 +104,10 @@ namespace :formula do
   end
 end
 
+def retry_from_env
+  { repo: ENV.fetch("REPO", ""), github: HomebrewTap::GitHubCli.new, out: $stdout, event: ENV.fetch("EVENT", "") }
+end
+
 namespace :pr do
   desc "Squash-merge the bot pull request on BRANCH once every check on HEAD_SHA passed"
   task :merge do
@@ -122,21 +126,19 @@ namespace :pr do
     end
   end
 
-  desc "Rerun the cancelled checks of every open bot pull request in REPO, up to three attempts"
+  desc "Rerun the cancelled checks of every open bot pull request in REPO, up to ten attempts"
   task :retry do
     reporting_errors do
-      github = HomebrewTap::GitHubCli.new
-      HomebrewTap::PullRequestRetry.new(repo: ENV.fetch("REPO", ""), github:, out: $stdout).retry_cancelled
+      HomebrewTap::PullRequestRetry.new(**retry_from_env).retry_cancelled
     end
   end
 end
 
 namespace :main do
-  desc "Rerun the latest run of each workflow on main in REPO that no runner picked up, up to three attempts"
+  desc "Rerun the latest run of each workflow on main in REPO that no runner picked up, up to ten attempts"
   task :retry do
     reporting_errors do
-      github = HomebrewTap::GitHubCli.new
-      HomebrewTap::MainBranchRetry.new(repo: ENV.fetch("REPO", ""), github:, out: $stdout).retry_cancelled
+      HomebrewTap::MainBranchRetry.new(**retry_from_env).retry_cancelled
     end
   end
 end
