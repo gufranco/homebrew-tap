@@ -5,6 +5,7 @@ require "rubygems/package"
 require "stringio"
 require "tmpdir"
 require "zlib"
+require "homebrew_tap/release"
 
 class TapFixture
   UNSET_SHA256 = "0" * 64
