@@ -177,6 +177,20 @@ class RepositoryTest < Minitest::Test
     assert_equal ["git", "clone", "--depth=1", CORE_REMOTE, CORE_TAP_PATH], commands[clones.first].split
   end
 
+  def test_the_formula_bumps_run_even_when_the_cask_bump_fails
+    # Arrange
+    steps = workflow("update-casks.yml")["jobs"].values.flat_map { |job| job["steps"] }
+    condition = "${{ !cancelled() && steps.homebrew-core.outcome == 'success' }}"
+
+    # Act
+    bumps = steps.select { |step| step["run"].to_s.start_with?("brew bump --formula") }
+    clone = steps.find { |step| step["id"] == "homebrew-core" }
+
+    # Assert
+    assert_equal [condition] * 2, bumps.map { |step| step["if"] }
+    assert_includes clone["run"], CORE_REMOTE
+  end
+
   def test_every_cask_livecheck_reads_an_https_url
     # Arrange
     files = Dir[File.join(ROOT, "Casks", "*.rb")]

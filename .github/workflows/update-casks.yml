@@ -32,6 +32,7 @@ jobs:
           client-id: ${{ secrets.TAP_APP_ID }}
           private-key: ${{ secrets.TAP_APP_PRIVATE_KEY }}
       - name: Clone homebrew-core, which the cask audit inside brew bump reads with the API off
+        id: homebrew-core
         run: >-
           git clone --depth=1 https://github.com/Homebrew/homebrew-core
           /opt/homebrew/Library/Taps/homebrew/homebrew-core
@@ -41,6 +42,7 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew bump --cask --tap gufranco/tap --open-pr --no-fork
       - name: Bump each third-party formula when upstream is newer
+        if: ${{ !cancelled() && steps.homebrew-core.outcome == 'success' }}
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ steps.app-token.outputs.token }}
           HOMEBREW_NO_AUTO_UPDATE: "1"
@@ -49,6 +51,7 @@ jobs:
           gufranco/tap/aseprite gufranco/tap/maxcso gufranco/tap/redumper
           gufranco/tap/torrentzip gufranco/tap/zsnes
       - name: Check marsdev, whose download is a pinned commit, against its release tags
+        if: ${{ !cancelled() && steps.homebrew-core.outcome == 'success' }}
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ steps.app-token.outputs.token }}
           HOMEBREW_NO_AUTO_UPDATE: "1"
