@@ -95,7 +95,7 @@ zstd               ok       /opt/homebrew/bin/zstd
 | [henkan](https://github.com/gufranco/henkan) | formula | 轉換、校驗及保存遊戲光碟映像檔和遊戲套件 |
 | [kirisute](https://github.com/gufranco/kirisute) | formula | 把 Game Boy Advance、DS、DSi 和 3DS 的 ROM 以及 PSP 的 ISO 剪裁至實際大小，按標頭資料重新命名，並為 ARK 壓縮 PSP 的 ISO |
 | [maeyomi](https://github.com/gufranco/maeyomi) | formula | 為 Barcode Battler 及條碼遊戲列印可用的卡片 |
-| [maxcso](https://github.com/unknownbrackets/maxcso) | formula | 以多線程把 PSP 及 PS2 光碟映像壓縮為 CSO、ZSO 或 DAX |
+| [maxcso](https://github.com/unknownbrackets/maxcso) | formula | 以多執行緒把 PSP 及 PS2 光碟映像壓縮為 CSO、ZSO 或 DAX |
 | [redumper](https://github.com/superg/redumper) | formula | 從光碟機逐磁區轉儲 CD、DVD、HD DVD 及藍光光碟，用於保存；建置需要幾分鐘 |
 
 <a id="game-development"></a>
@@ -104,7 +104,7 @@ zstd               ok       /opt/homebrew/bin/zstd
 
 | 名稱 | 類型 | 用途 |
 |:-----|:-----|:-----|
-| [kiban](https://github.com/gufranco/kiban) | formula | 運行 Docker 及項目所需的本機數據庫：在 Mac 上用原生虛擬機，在 Linux 上不用虛擬機 |
+| [kiban](https://github.com/gufranco/kiban) | formula | 執行 Docker 及項目所需的本機資料庫：在 Mac 上用原生虛擬機，在 Linux 上不用虛擬機 |
 | [ldtk](https://ldtk.io/) | cask | 2D 關卡編輯器 |
 | [marsdev](https://github.com/andwn/marsdev) | formula | 建置用於 SEGA Mega Drive 自製軟件的 Marsdev 工具鏈，即針對 68000 的 GCC 及 SGDK；`source $(brew --prefix marsdev)/libexec/mars/mars.sh` 會設定 `MARSDEV` 及 `GDK`；建置需時 |
 
@@ -117,7 +117,7 @@ zstd               ok       /opt/homebrew/bin/zstd
 | [aseprite](https://www.aseprite.org/) | formula | 以官方公開的原始碼及對應的預先編譯 Skia 建置 Aseprite 精靈編輯器，個人使用獲准如此建置；建置需時 |
 | [lazpaint](https://bgrabitmap.github.io/lazpaint/) | cask | 支援圖層、濾鏡及指令碼的圖像編輯器；經 Rosetta 2 執行 |
 | [libresprite](https://libresprite.github.io/) | cask | Aseprite 精靈編輯器的自由分支 |
-| [pikopixel](https://twilightedge.com/mac/pikopixel/) | cask | 針對索引調色盤圖像的像素畫編輯器；經 Rosetta 2 執行 |
+| [pikopixel](https://twilightedge.com/mac/pikopixel/) | cask | 針對索引調色板圖像的像素畫編輯器；經 Rosetta 2 執行 |
 | [pixelorama](https://orama-interactive.itch.io/pixelorama) | cask | 精靈編輯器及像素畫工具 |
 
 <a id="music"></a>
@@ -129,7 +129,7 @@ zstd               ok       /opt/homebrew/bin/zstd
 | [famistudio](https://famistudio.org/) | cask | 面向 FC 及其擴充音源的音樂編輯器；會安裝所需的 .NET 8 執行環境 |
 | [furnace](https://tildearrow.org/furnace/) | cask | 多機種晶片音樂編曲器 |
 | [lmms](https://lmms.io/) | cask | 數碼音訊工作站；經 Rosetta 2 執行 |
-| [m-vave-cubesuite](https://www.m-vave.com/download.html) | cask | M-VAVE 循環器、Cube Baby 音箱、H8、Chocolate、Cube Sugar 及 IR Box 的編輯器；經 Rosetta 2 執行 |
+| [m-vave-cubesuite](https://www.m-vave.com/download.html) | cask | M-VAVE 循環器、Cube Baby 擴音器、H8、Chocolate、Cube Sugar 及 IR Box 的編輯器；經 Rosetta 2 執行 |
 | [m-vave-m-upgrade](https://www.m-vave.com/download.html) | cask | M-VAVE 效果器及 SMK-37 鍵盤的韌體更新工具；需要 macOS 12 |
 | [m-vave-midi-suite](https://www.m-vave.com/download.html) | cask | M-VAVE SMK 鍵盤以及 SMC-PAD、SMC-Mixer 控制器的編輯器；需要 macOS 12 |
 | [socalabs-sn76489](https://socalabs.com/synths/sn76489/) | cask | 模擬 Sega Master System 音源晶片 SN76489 的合成器，提供 AU、VST、VST3 及 CLAP 格式 |
@@ -184,7 +184,7 @@ zstd               ok       /opt/homebrew/bin/zstd
 - **模擬器。** homebrew-cask 只接受能通過 Gatekeeper 的應用程式，而以 cask 提供的這些模擬器的 macOS 版本無法通過。每個 cask 都原封不動安裝上游的建置。
 - **首次啟動被封鎖。** 如果 macOS 封鎖某個應用程式，可以用 `xattr -dr com.apple.quarantine /Applications/<App>.app` 移除隔離標記。
 - **候選版本。** homebrew-cask 只提供 OpenCore Legacy Patcher 的穩定版。`opencore-patcher@beta` 安裝上游最新的發佈，無論是候選版還是正式版。它與 Homebrew 中同一應用程式的穩定版 cask 衝突，請先解除安裝後者。
-- **音訊插件。** homebrew-cask 沒有 `socalabs-sn76489` 的 cask。該 cask 安裝開發者簽署並經過公證的安裝套件，把所有插件格式放到 `/Library/Audio/Plug-Ins`。
+- **音訊外掛。** homebrew-cask 沒有 `socalabs-sn76489` 的 cask。該 cask 安裝開發者簽署並經過公證的安裝套件，把所有外掛格式放到 `/Library/Audio/Plug-Ins`。
 - **裝置軟件。** homebrew-cask 沒有 `huion-tablet` 及三個 `m-vave` 應用程式的 cask，它們用於設定及更新 Huion 繪圖板以及 M-VAVE 的樂器和效果器。每個 cask 安裝廠商簽署並經過公證的建置。
 
 <a id="how-it-stays-current"></a>
