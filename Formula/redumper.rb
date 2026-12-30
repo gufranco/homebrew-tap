@@ -4,7 +4,6 @@ class Redumper < Formula
   desc "Low-level dumper for CD, DVD, HD DVD and Blu-ray discs"
   homepage "https://github.com/superg/redumper"
   url "https://github.com/superg/redumper/archive/refs/tags/b793.tar.gz"
-  version "793"
   sha256 "5747bb1408b0c8ad448f28bbbe1a7977cdab5ccd4208194234b59450c4448913"
   license "GPL-3.0-only"
   head "https://github.com/superg/redumper.git", branch: "main"
@@ -25,6 +24,9 @@ class Redumper < Formula
     args = %W[
       -DCMAKE_CXX_COMPILER=#{Utils::Path.formula_opt_bin("llvm@18")}/clang++
       -DCMAKE_CXX_FLAGS=-Wno-elaborated-enum-base
+      -DFETCHCONTENT_FULLY_DISCONNECTED=ON
+      -DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS
+      -DHOMEBREW_ALLOW_FETCHCONTENT=ON
       -DREDUMPER_VERSION_BUILD=b#{version}
     ]
 

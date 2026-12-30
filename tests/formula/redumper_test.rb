@@ -17,15 +17,16 @@ class RedumperTest < Minitest::Test
     assert_equal [UPSTREAM_COMPILER], compilers
   end
 
-  def test_numbers_the_version_after_the_upstream_build_tag
+  def test_reports_the_upstream_build_number_the_url_names
     # Arrange
     text = File.read(FORMULA)
 
     # Act
-    tag = text[%r{^  url "https://github\.com/superg/redumper/archive/refs/tags/b(\d+)\.tar\.gz"$}, 1]
+    url = text[Regexp.new('^  url "([^"]+)"$'), 1]
 
     # Assert
-    assert_equal text[/^  version "(\d+)"$/, 1], tag
+    assert_match(%r{\Ahttps://github\.com/superg/redumper/archive/refs/tags/b\d+\.tar\.gz\z}, url)
+    assert_includes text, "-DREDUMPER_VERSION_BUILD=b\#{version}\n"
   end
 
   def test_the_test_block_hashes_an_image_without_a_disc_drive
