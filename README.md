@@ -12,8 +12,10 @@ English | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁�
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> |
+  <a href="#packages">Packages</a> |
   <a href="#how-it-stays-current">How it stays current</a> |
-  <a href="#development">Development</a>
+  <a href="#development">Development</a> |
+  <a href="https://github.com/gufranco/homebrew-tap/issues">Issues</a>
 </p>
 
 </div>
@@ -22,96 +24,67 @@ English | [日本語](README.ja.md) | [简体中文](README.zh-Hans.md) | [繁�
 
 ---
 
-```console
-$ brew search gufranco/tap/
-gufranco/tap/anypatch
-gufranco/tap/aseprite
-gufranco/tap/enban
-gufranco/tap/fdstoolkit
-gufranco/tap/fusho
-gufranco/tap/henkan
-gufranco/tap/jimaku
-gufranco/tap/kakikomi
-gufranco/tap/katazuke
-gufranco/tap/kiban
-gufranco/tap/kirisute
-gufranco/tap/kiyome
-gufranco/tap/maeyomi
-gufranco/tap/marsdev
-gufranco/tap/maxcso
-gufranco/tap/nazuke
-gufranco/tap/nisemono
-gufranco/tap/redumper
-gufranco/tap/shiwake
-gufranco/tap/torrentzip
-gufranco/tap/yakitsuke
-gufranco/tap/zsnes
-
-gufranco/tap/azahar
-gufranco/tap/famistudio
-gufranco/tap/flycast
-gufranco/tap/furnace
-gufranco/tap/huion-tablet
-gufranco/tap/lazpaint
-gufranco/tap/ldtk
-gufranco/tap/libresprite
-gufranco/tap/lmms
-gufranco/tap/m-vave-cubesuite
-gufranco/tap/m-vave-m-upgrade
-gufranco/tap/m-vave-midi-suite
-gufranco/tap/melonds
-gufranco/tap/mesen
-gufranco/tap/opencore-patcher@beta
-gufranco/tap/pikopixel
-gufranco/tap/pixelorama
-gufranco/tap/rpcs3
-gufranco/tap/shadps4
-gufranco/tap/socalabs-sn76489
-gufranco/tap/sunvox
-gufranco/tap/vita3k
-```
-
 <a id="quick-start"></a>
 
 ## Quick start
 
 ### Prerequisites
 
-[Homebrew](https://brew.sh) on macOS. The casks and `aseprite` are macOS only.
+[Homebrew](https://brew.sh) on macOS. The casks, `aseprite` and `redumper` are macOS only.
 
 ### Install
 
 ```bash
-brew tap gufranco/tap
 brew install gufranco/tap/kakikomi
 brew install --cask gufranco/tap/pixelorama
 ```
 
-### Verify
+The full name adds the tap and trusts only that package. To use short names, trust the whole tap once, which lets Homebrew load every formula and cask in it:
 
 ```bash
-brew test gufranco/tap/kakikomi
-kakikomi doctor
+brew tap gufranco/tap
+brew trust gufranco/tap
 ```
 
-`brew test` runs the formula's own test block. Every kodougu tool also has a `doctor` command that lists each dependency it found.
+Homebrew's [Tap Trust](https://docs.brew.sh/Tap-Trust) page explains the difference.
 
-## Usage
+### Verify
 
-Every package, grouped by what it is for. `brew install gufranco/tap/<name>` installs any of them, formula or cask.
+```console
+$ kakikomi doctor
+gum                ok       /opt/homebrew/bin/gum
+diskutil           ok       /usr/sbin/diskutil
+hdiutil            ok       /usr/bin/hdiutil
+zstd               ok       /opt/homebrew/bin/zstd
+...
+```
+
+Every kodougu tool has a `doctor` command that lists each dependency it found. For any formula, `brew test gufranco/tap/<name>` runs its own test block.
+
+<a id="packages"></a>
+
+## Packages
+
+Grouped by what they are for. The Type column says how to install each one: a formula with `brew install gufranco/tap/<name>`, a cask with `brew install --cask gufranco/tap/<name>`.
+
+[Emulators](#emulators) | [Game media and patches](#game-media) | [Software and game development](#game-development) | [Pixel art and images](#pixel-art) | [Music and audio](#music) | [Video and subtitles](#video) | [Disks and optical discs](#disks) | [Files and archives](#files) | [System and security](#system)
+
+<a id="emulators"></a>
 
 ### Emulators
 
 | Name | Type | What it emulates |
 |:-----|:-----|:-----|
-| [azahar](https://azahar-emu.org/) | cask | Nintendo 3DS; the successor to Citra and Lime3DS |
+| [azahar](https://azahar-emu.org/) | cask | Nintendo 3DS; the successor to Citra and Lime3DS; needs macOS 13 |
 | [flycast](https://github.com/flyinghead/flycast) | cask | Dreamcast, Naomi and Atomiswave |
 | [melonds](https://melonds.kuribo64.net/) | cask | Nintendo DS and DSi |
 | [mesen](https://github.com/nesdev-org/MesenCE) | cask | NES, SNES, Game Boy, Game Boy Advance, PC Engine, Master System, Game Gear and WonderSwan; needs macOS 15 and installs SDL2 |
 | [rpcs3](https://rpcs3.net/) | cask | PlayStation 3; needs macOS 15 |
 | [shadps4](https://shadps4.net/) | cask | PlayStation 4; the command is `shadps4`, needs macOS 26 and runs under Rosetta 2 |
-| [vita3k](https://vita3k.org/) | cask | PlayStation Vita |
+| [vita3k](https://vita3k.org/) | cask | PlayStation Vita; needs macOS 13 |
 | [zsnes](https://github.com/xyproto/zsnes) | formula | Super Nintendo; built from the fork that ported its x86 assembly to C |
+
+<a id="game-media"></a>
 
 ### Game media and patches
 
@@ -125,6 +98,8 @@ Every package, grouped by what it is for. `brew install gufranco/tap/<name>` ins
 | [maxcso](https://github.com/unknownbrackets/maxcso) | formula | Compresses PSP and PS2 disc images to CSO, ZSO or DAX, multithreaded |
 | [redumper](https://github.com/superg/redumper) | formula | Dumps CDs, DVDs, HD DVDs and Blu-ray discs from a drive, sector by sector, for preservation; the build takes a few minutes |
 
+<a id="game-development"></a>
+
 ### Software and game development
 
 | Name | Type | What it does |
@@ -132,6 +107,8 @@ Every package, grouped by what it is for. `brew install gufranco/tap/<name>` ins
 | [kiban](https://github.com/gufranco/kiban) | formula | Runs Docker and the local databases a project needs, in a native VM on a Mac and with no VM on Linux |
 | [ldtk](https://ldtk.io/) | cask | 2D level editor |
 | [marsdev](https://github.com/andwn/marsdev) | formula | Builds the Marsdev toolchain for Sega Mega Drive homebrew, GCC for the 68000 with SGDK; `source $(brew --prefix marsdev)/libexec/mars/mars.sh` sets `MARSDEV` and `GDK`; the build takes a while |
+
+<a id="pixel-art"></a>
 
 ### Pixel art and images
 
@@ -143,6 +120,8 @@ Every package, grouped by what it is for. `brew install gufranco/tap/<name>` ins
 | [pikopixel](https://twilightedge.com/mac/pikopixel/) | cask | Pixel-art editor for indexed-palette images; runs under Rosetta 2 |
 | [pixelorama](https://orama-interactive.itch.io/pixelorama) | cask | Sprite editor and pixel art tool |
 
+<a id="music"></a>
+
 ### Music and audio
 
 | Name | Type | What it does |
@@ -152,9 +131,11 @@ Every package, grouped by what it is for. `brew install gufranco/tap/<name>` ins
 | [lmms](https://lmms.io/) | cask | Digital audio workstation; runs under Rosetta 2 |
 | [m-vave-cubesuite](https://www.m-vave.com/download.html) | cask | Editor for the M-VAVE loopers, Cube Baby amplifiers, H8, Chocolate, Cube Sugar and IR Box; runs under Rosetta 2 |
 | [m-vave-m-upgrade](https://www.m-vave.com/download.html) | cask | Firmware updater for the M-VAVE effects pedals and SMK-37 keyboards; needs macOS 12 |
-| [m-vave-midi-suite](https://www.m-vave.com/download.html) | cask | Editor for the M-VAVE SMK keyboards and the SMC-PAD and SMC-Mixer controllers |
+| [m-vave-midi-suite](https://www.m-vave.com/download.html) | cask | Editor for the M-VAVE SMK keyboards and the SMC-PAD and SMC-Mixer controllers; needs macOS 12 |
 | [socalabs-sn76489](https://socalabs.com/synths/sn76489/) | cask | Synthesizer emulating the SN76489, the sound chip of the Sega Master System, as AU, VST, VST3 and CLAP |
 | [sunvox](https://www.warmplace.ru/soft/sunvox/) | cask | Modular synthesizer and tracker |
+
+<a id="video"></a>
 
 ### Video and subtitles
 
@@ -162,6 +143,8 @@ Every package, grouped by what it is for. `brew install gufranco/tap/<name>` ins
 |:-----|:-----|:-----|
 | [jimaku](https://github.com/gufranco/jimaku) | formula | Downloads subtitles for videos and saves them as UTF-8 |
 | [yakitsuke](https://github.com/gufranco/yakitsuke) | formula | Turns any video into Video CD images, split across discs, with readable subtitles |
+
+<a id="disks"></a>
 
 ### Disks and optical discs
 
@@ -173,6 +156,8 @@ Every package, grouped by what it is for. `brew install gufranco/tap/<name>` ins
 | [kiyome](https://github.com/gufranco/kiyome) | formula | Overwrites a disk with five verified patterns and names any failing bit line |
 | [nisemono](https://github.com/gufranco/nisemono) | formula | Writes tagged blocks across an SD card or USB drive and reads them back to find a fake card's real capacity |
 
+<a id="files"></a>
+
 ### Files and archives
 
 | Name | Type | What it does |
@@ -180,6 +165,8 @@ Every package, grouped by what it is for. `brew install gufranco/tap/<name>` ins
 | [nazuke](https://github.com/gufranco/nazuke) | formula | Gives long file names short, readable and unique 8.3 names, so FAT12 and FAT16 devices read them |
 | [shiwake](https://github.com/gufranco/shiwake) | formula | Sorts the files of a folder into A to Z subfolders by their first letter |
 | [torrentzip](https://github.com/0-wiz-0/trrntzip) | formula | Rezips archives into the canonical, reproducible TorrentZip form; the command is `trrntzip` |
+
+<a id="system"></a>
 
 ### System and security
 
@@ -195,7 +182,7 @@ Every package, grouped by what it is for. `brew install gufranco/tap/<name>` ins
 - **Other tools of mine.** `anypatch`, `fdstoolkit`, `henkan` and `maeyomi`. Every other package is third-party.
 - **Apps Homebrew dropped.** homebrew-cask removed `furnace`, `lazpaint`, `ldtk`, `libresprite`, `lmms`, `pikopixel`, `pixelorama` and `sunvox` when the apps stopped passing notarization, and never had a cask for `famistudio`, which is not signed. These casks install the upstream builds unchanged and respect Gatekeeper.
 - **Emulators.** homebrew-cask only accepts apps that pass Gatekeeper, and the macOS builds of the emulator casks do not. Each cask installs the upstream build unchanged.
-- **Blocked on first launch.** If macOS blocks an app, remove the quarantine flag with `xattr -dr com.apple.quarantine /Applications/<App>.app`, or install it with `--no-quarantine`.
+- **Blocked on first launch.** If macOS blocks an app, remove the quarantine flag with `xattr -dr com.apple.quarantine /Applications/<App>.app`.
 - **Release candidates.** homebrew-cask ships OpenCore Legacy Patcher only as a stable release. `opencore-patcher@beta` installs the newest upstream release, release candidate or final. It conflicts with Homebrew's stable cask of the same app, so uninstall that one first.
 - **Audio plugins.** homebrew-cask has no cask for `socalabs-sn76489`. The cask installs the developer's signed and notarized package, which puts every plugin format under `/Library/Audio/Plug-Ins`.
 - **Device software.** homebrew-cask has no cask for `huion-tablet` or the three `m-vave` apps, which set up and update Huion pen tablets and M-VAVE instruments and effects. Each cask installs the vendor's signed and notarized build.
@@ -204,9 +191,9 @@ Every package, grouped by what it is for. `brew install gufranco/tap/<name>` ins
 
 ## How it stays current
 
-- **A release of one of my tools.** The tool's repository sends a `formula-bump` dispatch with the new tag. The tap downloads that tag's archive, or the source archive the release attaches when the dispatch names one, checks that the version inside matches the tag, rewrites the formula's `url` and `sha256`, builds the formula from source, runs its test block, and only then commits to `main`. A dispatch for a tag older than the formula's current one changes nothing.
-- **Third-party apps.** Three times a day, a job compares each cask, `aseprite`, `marsdev`, `maxcso`, `redumper`, `torrentzip` and `zsnes` with upstream and opens a pull request when a newer version is out. A pull request that changes a formula builds it from source and runs its test block. Once every check on the pull request passes, it merges itself. A check GitHub cancels, such as one no runner picked up, is rerun up to two more times, and a sweep three times a day merges any pull request left green.
-- **The tap itself.** CI runs on every push: the tests on Ubuntu and macOS, the workflow lint, and Homebrew's style rules. A separate upstream check runs Homebrew's strict online audit of every formula and cask three times a day and on every push that changes them, so a download that disappears or changes shows up within hours on its own badge, without turning the CI badge red. A run on `main` that no runner picked up is rerun up to two more times. On a pull request it audits only the formulae and casks that pull request changes, so one broken download never holds up the other updates. Dependabot checks the GitHub Actions and the gems every weekday, and its pull requests merge the same way. Renovate checks the runner images and the Ruby and Go versions three times a day; a person merges its pull requests.
+- **My tools.** A release in a tool's repository starts a bump here. The tap points the formula at the new tag, checks that the version inside the archive matches it, builds the formula from source, runs its test block, and only then commits to `main`.
+- **Third-party packages.** Three times a day, a job compares every cask, `aseprite`, `maxcso`, `redumper`, `torrentzip` and `zsnes` with upstream and opens a pull request for each newer version. A formula is built from source and tested first, and the pull request merges itself once every check passes. `redumper` moves at most once a week, because upstream tags several builds a week. `marsdev` is updated by hand, because its download is a pinned commit.
+- **Broken downloads.** Homebrew's strict online audit checks every formula and cask three times a day and on every push that changes one, so a download that disappears or changes turns the `upstream` badge red.
 
 <a id="development"></a>
 
@@ -228,6 +215,12 @@ bundle exec rake hooks
 | `bundle exec rake formula:bump NAME=x TAG=vX.Y.Z` | Points `Formula/x.rb` at a release, as the bump workflow does |
 
 `rake style` and `rake audit` check the tap Homebrew has installed, so they first fast-forward that clone to this checkout's `HEAD`. The tests run the real `git` and `curl` against temporary repositories and archives.
+
+[AGENTS.md](AGENTS.md) holds the rules for adding a package and how each workflow behaves.
+
+## Support
+
+A package that does not install, or stays behind upstream, is a bug here: [open an issue](https://github.com/gufranco/homebrew-tap/issues). A bug in an app or a tool belongs to its own project, linked in the tables.
 
 ## License
 

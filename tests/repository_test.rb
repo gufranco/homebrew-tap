@@ -15,7 +15,7 @@ class RepositoryTest < Minitest::Test
   CORE_TAP_PATH = "/opt/homebrew/Library/Taps/homebrew/homebrew-core"
   FORBIDDEN_CASK_STANZA = /^\s*(?:container nested:|verified:|version :latest|sha256 :no_check)/
   PACKAGE_ROW = /^\| \[([^\]]+)\]\([^)]+\) \| (formula|cask) \|/
-  PACKAGE_COUNTS = /^\d+ .*formula.*$/
+  PACKAGE_COUNTS = /^\d+\D.*formula.*$/
   LIVECHECK_PLAIN_URL = Regexp.new('livecheck do\s+url "http:').freeze
 
   def test_every_formula_and_cask_is_listed_in_every_readme
