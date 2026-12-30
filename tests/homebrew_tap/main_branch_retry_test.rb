@@ -138,7 +138,7 @@ class MainBranchRetryTest < Minitest::Test
   private
 
   def retrier(out = @out, repo: @github.repo)
-    HomebrewTap::MainBranchRetry.new(repo:, github: HomebrewTap::GitHubCli.new(command: @github.command), out:,
-                                        event: "schedule")
+    github = HomebrewTap::GitHubCli.new(command: @github.command)
+    HomebrewTap::MainBranchRetry.new(repo:, github:, out:, event: "schedule")
   end
 end
