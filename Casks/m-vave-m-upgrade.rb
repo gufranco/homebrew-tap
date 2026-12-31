@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "m-vave-m-upgrade" do
-  version "2026.11.12.084215"
-  sha256 "d049bb4162e7f489ee2b91c1fd7f8d89415921702c1a95e88d432743ebd29aa4"
+  version "2026.12.31.071200"
+  sha256 "dd092327025cfbdffdc11b7990197a7aba9d9075d63e8f9699eb006cc3ba7b32"
 
   url "https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/pc/M-UPGRADE.dmg?v=#{version}"
   name "M-UPGRADE"
