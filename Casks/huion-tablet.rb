@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "huion-tablet" do
-  version "15.7.40"
-  sha256 "06fb172fb3c83cd269d14083e9f62440294157a0cbb0e842ab506f31c9c525ac"
+  version "15.7.44"
+  sha256 "c7653ee03eeb9ec68eeadc0b16a52b26b15888f6720725bfd9518dfef261d405"
 
   url "https://driverdl.huion.com/driver/Mac/HuionTablet_MacDriver_#{version}.dmg"
   name "Huion Tablet"
