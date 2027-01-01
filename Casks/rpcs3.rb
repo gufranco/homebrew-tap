@@ -2,14 +2,14 @@
 
 cask "rpcs3" do
   on_arm do
-    version "0.0.44-20816,726ef09504caf7c6f39311bfaccc845e7862b69b,726ef095"
-    sha256 "b6c65f3909768f375541371e701cf2222f1dec7ce7fb5cf94891548c0c1d28fc"
+    version "0.0.44-20820,cf7c9806a956d587f725139cfd479f3dea6ea229,cf7c9806"
+    sha256 "6912a2537c3e2034e6053957701083ed63450ed3e6794f1aaa0ea11a4c30917a"
 
     url "https://github.com/RPCS3/rpcs3-binaries-mac-arm64/releases/download/build-#{version.csv.second}/rpcs3-v#{version.csv.first}-#{version.csv.third}_macos_aarch64.7z"
   end
   on_intel do
-    version "0.0.44-20816,726ef09504caf7c6f39311bfaccc845e7862b69b,726ef095"
-    sha256 "4121e7de833db19f38d2dd6c91156668827d34e2d764302a84dfa711f58d502a"
+    version "0.0.44-20820,cf7c9806a956d587f725139cfd479f3dea6ea229,cf7c9806"
+    sha256 "f6e051959df55af822f456f63d2ee481f6de250d8d673225b8226f63ff6751b5"
 
     url "https://github.com/RPCS3/rpcs3-binaries-mac/releases/download/build-#{version.csv.second}/rpcs3-v#{version.csv.first}-#{version.csv.third}_macos.7z"
   end
