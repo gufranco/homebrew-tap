@@ -3,8 +3,8 @@
 class Zsnes < Formula
   desc "Super Nintendo emulator, ported from x86 assembly to C"
   homepage "https://github.com/xyproto/zsnes"
-  url "https://github.com/xyproto/zsnes/archive/refs/tags/v2.3.14.tar.gz"
-  sha256 "cc7a149bc9176737089b6870ffd399ef2f7b51fc8358d2c1d74faea6a15ee751"
+  url "https://github.com/xyproto/zsnes/archive/refs/tags/v2.3.15.tar.gz"
+  sha256 "bc7488cfd9fcf1cdf4f87e902c83b63b5874061c7323c1261c3a33517d6e62d6"
   license "GPL-2.0-only"
   head "https://github.com/xyproto/zsnes.git", branch: "main"
 
